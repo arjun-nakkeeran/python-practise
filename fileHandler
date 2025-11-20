@@ -1,22 +1,69 @@
 class FileHandler:
     def __init__(self, file_name):
+        """
+        Constructor to initialize the file name.
+        """
         self.file_name = file_name
 
     def write_to_file(self, text):
-        with open(self.file_name, 'w') as file:
-            file.write(text)
+        """
+        Method to write text to the file.
+        """
+        try:
+            with open(self.file_name, 'w') as file:
+                file.write(text)
+            print(f"Text written to {self.file_name} successfully.")
+        except Exception as e:
+            print(f"An error occurred while writing to the file: {e}")
 
     def read_from_file(self):
+        """
+        Method to read text from the file.
+        """
         try:
             with open(self.file_name, 'r') as file:
-                return file.read()
+                content = file.read()
+            return content
         except FileNotFoundError:
-            return "File not found."
+            print(f"The file {self.file_name} does not exist.")
+            return None
+        except Exception as e:
+            print(f"An error occurred while reading the file: {e}")
+            return None
 
-    def append_to_file(self, text):
-        with open(self.file_name, 'a') as file:
-            file.write(text)
+    def count_words(self):
+        """
+        Business function to count the number of words in the file.
+        """
+        content = self.read_from_file()
+        if content:
+            word_count = len(content.split())
+            print(f"The file {self.file_name} contains {word_count} words.")
+            return word_count
+        return 0
 
-    def file_exists(self):
-        import os
-        return os.path.exists(self.file_name)
+    def find_keyword(self, keyword):
+        """
+        Business function to find a specific keyword in the file.
+        """
+        content = self.read_from_file()
+        if content:
+            occurrences = content.lower().count(keyword.lower())
+            print(f"The keyword '{keyword}' appears {occurrences} times in {self.file_name}.")
+            return occurrences
+        return 0
+
+    def summarize_content(self):
+        """
+        Business function to summarize the content of the file.
+        """
+        content = self.read_from_file()
+        if content:
+            lines = content.splitlines()
+            summary = lines[:3]  # Get the first 3 lines as a summary
+            print(f"Summary of {self.file_name}:")
+            for line in summary:
+                print(line)
+            return summary
+        print(f"No content to summarize in {self.file_name}.")
+        return None
