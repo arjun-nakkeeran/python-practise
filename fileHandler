@@ -1,0 +1,22 @@
+class FileHandler:
+    def __init__(self, file_name):
+        self.file_name = file_name
+
+    def write_to_file(self, text):
+        with open(self.file_name, 'w') as file:
+            file.write(text)
+
+    def read_from_file(self):
+        try:
+            with open(self.file_name, 'r') as file:
+                return file.read()
+        except FileNotFoundError:
+            return "File not found."
+
+    def append_to_file(self, text):
+        with open(self.file_name, 'a') as file:
+            file.write(text)
+
+    def file_exists(self):
+        import os
+        return os.path.exists(self.file_name)
